@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMAZON Order & Gmail Delivery Update — Itel A100Cs</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              gmail: ["Roboto", "Inter", "sans-serif"],
+            },
+            colors: {
+              amazon: {
+                orange: "#FB7701",
+                dark: "#E06500",
+                light: "#FFF3E8",
+                soft: "#FFF8F2",
+                red: "#E02020",
+              },
+              gmail: {
+                bg: "#F6F8FC",
+                blue: "#C2E7FF",
+                blueText: "#001D35",
+                active: "#D3E3FD",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-slate-100 text-slate-900 antialiased selection:bg-orange-200 selection:text-orange-900"
+  >
+    <!-- ===================================================================== -->
+    <!-- TOP FLOATING PROTOTYPE VIEW SWITCHER BAR                              -->
+    <!-- ===================================================================== -->
+    <header
+      class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg"
+    >
+      <div
+        class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5"
+      >
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amazon-orange font-extrabold text-sm tracking-tight shadow-sm"
+          >
+            T
+          </span>
+          <div>
+            <span
+              class="text-xs sm:text-sm font-semibold tracking-tight text-white"
+              >Itel A100Cs Order Prototype</span
+            >
+            <span
+              class="hidden md:inline-block ml-2 text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700"
+            >
+              ₦124,157.31 • Order #TM-NG-89420176
+            </span>
+          </div>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <nav
+          aria-label="Page Switcher"
+          class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto justify-between sm:justify-start"
+        >
+          <button
+            id="tab-product"
+            onclick="switchView('product')"
+            class="view-tab flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amazon-orange text-white shadow-sm"
+          >
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              />
+            </svg>
+            <span>1. Product Page</span>
+          </button>
+
+          <button
+            id="tab-tracking"
+            onclick="switchView('tracking')"
+            class="view-tab flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white"
+          >
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
+              />
+            </svg>
+            <span>2. Tracking</span>
+          </button>
+
+          <button
+            id="tab-gmail"
+            onclick="switchView('gmail')"
+            class="view-tab flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white"
+          >
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            <span>3. Gmail Inbox</span>
+            <span
+              class="ml-0.5 px-1.5 py-0.2 bg-red-500 text-white text-[10px] rounded-full font-bold"
+              >1</span
+            >
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div
+      id="toast-banner"
+      class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl border border-slate-700 transition-all"
+    >
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: amazon-STYLE PRODUCT DETAILS PAGE (ITEL A100CS 2GB + 64GB)      -->
+    <!-- ===================================================================== -->
+    <main id="view-product" class="view-section max-w-2xl mx-auto pb-28">
+      <!-- amazon Marketplace Top App Header -->
+      <div
+        class="bg-amazon-soft border-b border-orange-100 sticky top-[84px] sm:top-[53px] z-30"
+      >
+        <div class="px-4 py-3 flex items-center justify-between gap-3">
+          <button
+            onclick="showToast('Returned to amazon Electronics')"
+            class="p-1.5 rounded-full hover:bg-orange-100 text-amazon-orange transition"
+            aria-label="Back"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
+          <div class="flex-1 flex items-center justify-center">
+            <span
+              class="inline-flex items-center gap-1.5 font-bold text-base text-slate-900"
+            >
+              <span
+                class="px-1.5 py-0.5 rounded bg-amazon-orange text-white text-[10px] font-extrabold uppercase tracking-wider"
+                >AMAZON</span
+              >
+              Itel A100Cs
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              onclick="switchView('tracking')"
+              class="relative p-2 rounded-full hover:bg-orange-100 text-slate-700 transition"
+              title="View Order Tracking"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              <span
+                class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amazon-orange"
+              ></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- amazon Free Shipping & Lightning Deal Strip -->
+        <div
+          class="bg-gradient-to-r from-amazon-orange to-orange-500 text-white px-4 py-1.5 flex items-center justify-between text-xs font-medium"
+        >
+          <div class="flex items-center gap-1.5">
+            <svg
+              class="w-4 h-4 text-yellow-200"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="font-bold tracking-wide"
+              >LIGHTNING DEAL • FREE SHIPPING</span
+            >
+          </div>
+          <span class="bg-black/25 px-2 py-0.5 rounded font-mono text-[11px]"
+            >Ends 04:29:18</span
+          >
+        </div>
+      </div>
+
+      <!-- Product Showcase Card (Teal/Emerald Itel A100Cs High-Detail Vector Render) -->
+      <div class="p-3 sm:p-4 space-y-3">
+        <div
+          class="relative bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col items-center justify-center overflow-hidden"
+        >
+          <!-- Top Badges -->
+          <div class="w-full flex items-center justify-between mb-2">
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Official Brand Store
+            </span>
+            <span
+              class="px-2.5 py-1 rounded-full bg-orange-50 text-amazon-orange border border-orange-200 text-[11px] font-bold"
+            >
+              1,480+ Sold
+            </span>
+          </div>
+
+          <!-- Detailed SVG Illustration of Teal/Emerald Itel A100Cs (Back + Front Waterdrop Display) -->
+          <div class="my-2 flex items-center justify-center">
+            <img src="A100Cs-Lake_Green.avif" alt="" width="500" />
+          </div>
+
+          <!-- Image Counter & Color Variant Pill -->
+          <div class="w-full flex items-center justify-between mt-1">
+            <div class="flex items-center gap-2">
+              <span
+                class="w-4 h-4 rounded-full bg-[#245655] ring-2 ring-offset-1 ring-amazon-orange"
+              ></span>
+              <span class="text-xs font-medium text-slate-600"
+                >Color:
+                <strong class="text-slate-900">Emerald Teal</strong></span
+              >
+            </div>
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-slate-800/80 text-white text-xs font-medium"
+              >1/1</span
+            >
+          </div>
+        </div>
+
+        <!-- Product Overview & Price Card (Matching User's Image) -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5"
+        >
+          <div
+            class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3"
+          >
+            <div>
+              <p
+                class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+              >
+                Product overview
+              </p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-sm font-bold text-amazon-orange">CDcare</span>
+                <span class="text-sm font-semibold text-slate-800">Phones</span>
+                <span
+                  class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold"
+                  title="Verified amazon Merchant"
+                  >i</span
+                >
+                <span class="ml-1 text-xs text-amber-500 font-semibold"
+                  >★ 4.9</span
+                >
+              </div>
+            </div>
+
+            <!-- Action Icons (Cart, Wishlist, Share) -->
+            <div class="flex items-center gap-2">
+              <button
+                onclick="showToast('Added Itel A100Cs to your cart')"
+                class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-amazon-orange hover:bg-orange-50 transition"
+                aria-label="Add to Cart"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                  />
+                </svg>
+              </button>
+              <button
+                id="wishlist-btn"
+                onclick="toggleWishlist()"
+                class="w-10 h-10 rounded-full bg-amazon-orange text-white flex items-center justify-center shadow-sm hover:bg-amazon-dark transition"
+                aria-label="Wishlist"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fill-rule="evenodd"
+                    d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+              <button
+                onclick="showToast('Product link copied to clipboard!')"
+                class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-amazon-orange hover:bg-orange-50 transition"
+                aria-label="Share"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Title -->
+          <h1
+            class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight"
+          >
+            Itel A100Cs 2GB + 64GB
+          </h1>
+          <p class="text-xs text-slate-500 mt-1">
+            6.6" HD+ Waterdrop Display • 5000mAh Long-Lasting Battery • AI Dual
+            Camera • Dual SIM
+          </p>
+
+          <!-- Price & Buy Now Row -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="text-2xl sm:text-3xl font-extrabold text-amazon-orange tracking-tight"
+                  >₦124,157.31</span
+                >
+                <span class="text-xs text-slate-400 line-through"
+                  >₦158,900.00</span
+                >
+                <span
+                  class="px-1.5 py-0.5 rounded bg-red-50 text-amazon-red border border-red-200 text-[11px] font-bold"
+                  >-22%</span
+                >
+              </div>
+              <p class="text-[11px] text-emerald-700 font-medium mt-0.5">
+                ✓ Order Paid & Confirmed (#TM-NG-89420176)
+              </p>
+            </div>
+
+            <button
+              onclick="switchView('tracking')"
+              class="px-5 py-3 rounded-xl bg-amazon-orange hover:bg-amazon-dark text-white font-bold text-sm shadow-md shadow-orange-500/20 transition transform active:scale-95"
+            >
+              Buy Now, Once!
+            </button>
+          </div>
+        </div>
+
+        <!-- Installment Plan Setup Card (Matching Screenshot) -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Plan setup</h2>
+            <span
+              class="text-xs font-semibold text-indigo-900 flex items-center gap-1"
+            >
+              Expanded view
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <!-- 2 Months Plan -->
+            <div
+              onclick="selectPlan(this)"
+              class="plan-card cursor-pointer rounded-xl border-2 border-amazon-orange bg-orange-50/40 p-3 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">2 months</span>
+                <span
+                  class="w-3.5 h-3.5 rounded-full border-4 border-amazon-orange bg-white"
+                ></span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 mt-2">
+                ₦62,078<span class="text-[10px] font-semibold">.66</span>
+              </p>
+              <p class="text-[11px] text-slate-500 mt-0.5">per month</p>
+            </div>
+
+            <!-- 4 Months Plan -->
+            <div
+              onclick="selectPlan(this)"
+              class="plan-card cursor-pointer rounded-xl border border-slate-200 hover:border-orange-300 p-3 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">4 months</span>
+                <span
+                  class="w-3.5 h-3.5 rounded-full border border-slate-300"
+                ></span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 mt-2">
+                ₦31,039<span class="text-[10px] font-semibold">.33</span>
+              </p>
+              <p class="text-[11px] text-slate-500 mt-0.5">per month</p>
+            </div>
+
+            <!-- 6 Months Plan -->
+            <div
+              onclick="selectPlan(this)"
+              class="plan-card cursor-pointer rounded-xl border border-slate-200 hover:border-orange-300 p-3 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">6 months</span>
+                <span
+                  class="w-3.5 h-3.5 rounded-full border border-slate-300"
+                ></span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 mt-2">
+                ₦20,692<span class="text-[10px] font-semibold">.89</span>
+              </p>
+              <p class="text-[11px] text-slate-500 mt-0.5">per month</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Specifications Card -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5"
+        >
+          <h2 class="text-sm font-bold text-slate-900 mb-3">
+            Device Specifications
+          </h2>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="text-slate-400 block">Memory & Storage</span>
+              <span class="font-bold text-slate-800 mt-0.5 block"
+                >2GB RAM + 64GB ROM</span
+              >
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="text-slate-400 block">Display</span>
+              <span class="font-bold text-slate-800 mt-0.5 block"
+                >6.6" HD+ 90Hz Screen</span
+              >
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="text-slate-400 block">Battery Capacity</span>
+              <span class="font-bold text-slate-800 mt-0.5 block"
+                >5000mAh Type-C</span
+              >
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="text-slate-400 block">Operating System</span>
+              <span class="font-bold text-slate-800 mt-0.5 block"
+                >Android 14 (Go Edition)</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div
+        class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg"
+      >
+        <div
+          class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-4 text-xs text-slate-600">
+            <button
+              onclick="showToast('Viewing CDcare Phones Store')"
+              class="flex flex-col items-center hover:text-amazon-orange"
+            >
+              <svg
+                class="w-5 h-5 text-amazon-orange"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                />
+              </svg>
+              <span class="font-medium mt-0.5">Shop</span>
+            </button>
+            <button
+              onclick="switchView('gmail')"
+              class="flex flex-col items-center hover:text-amazon-orange"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <span class="font-medium mt-0.5">Inbox (1)</span>
+            </button>
+          </div>
+
+          <button
+            onclick="switchView('tracking')"
+            class="flex-1 py-3 px-4 rounded-full bg-gradient-to-r from-amazon-orange to-orange-500 hover:from-amazon-dark hover:to-orange-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition"
+          >
+            <span>Order Placed • Track Package</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: amazon-STYLE ORDER TRACKING PAGE (DELAYED / UNSPECIFIED DATE)   -->
+    <!-- ===================================================================== -->
+    <main
+      id="view-tracking"
+      class="view-section hidden max-w-2xl mx-auto pb-16"
+    >
+      <!-- Top Header -->
+      <div
+        class="bg-white border-b border-slate-200 px-4 py-3.5 flex items-center justify-between sticky top-[84px] sm:top-[53px] z-30"
+      >
+        <button
+          onclick="switchView('product')"
+          class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-amazon-orange transition"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          <span>Product</span>
+        </button>
+        <h1 class="text-base font-extrabold text-slate-900">Order Tracking</h1>
+        <button
+          onclick="switchView('gmail')"
+          class="text-xs font-bold text-amazon-orange bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-full border border-orange-200 transition"
+        >
+          View Email (1)
+        </button>
+      </div>
+
+      <div class="p-3 sm:p-4 space-y-4">
+        <!-- PROMINENT SEASONAL DELAY NOTICE BANNER -->
+        <div
+          class="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100/80 border-2 border-amber-400 p-4 sm:p-5 shadow-sm"
+        >
+          <div class="flex items-start gap-3.5">
+            <div
+              class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 text-xs font-extrabold uppercase tracking-wide"
+                >
+                  Seasonal Delivery Delay Notice
+                </span>
+                <span class="text-xs font-semibold text-amber-800"
+                  >Updated: Dec 11, 2026</span
+                >
+              </div>
+
+              <h2
+                class="text-base sm:text-lg font-extrabold text-slate-900 mt-2 leading-snug"
+              >
+                Due to high influx of orders this season, the phone will be
+                delivered at a later date.
+              </h2>
+
+              <p
+                class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed"
+              >
+                Our regional fulfillment and dispatch hubs are currently
+                experiencing peak holiday order volume. Your
+                <strong class="text-slate-900">Itel A100Cs 2GB + 64GB</strong>
+                is safely secured in our priority queue.
+              </p>
+
+              <!-- Unspecified Delivery Date Pill Box -->
+              <div
+                class="mt-3.5 p-3 rounded-xl bg-white/90 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              >
+                <div>
+                  <span
+                    class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block"
+                    >Estimated Date of Delivery</span
+                  >
+                  <span
+                    class="text-sm sm:text-base font-extrabold text-red-600 flex items-center gap-1.5 mt-0.5"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    Unspecified (Pending Carrier Dispatch)
+                  </span>
+                </div>
+                <button
+                  onclick="switchView('gmail')"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition"
+                >
+                  <span>Read Apology Mail</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordered Item Summary Card -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4"
+        >
+          <div
+            class="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-3 mb-3"
+          >
+            <div>
+              <span class="font-medium">Order ID:</span>
+              <span class="font-mono font-bold text-slate-800 ml-1"
+                >TM-NG-89420176</span
+              >
+            </div>
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-orange-50 text-amazon-orange font-bold"
+              >Paid • ₦124,157.31</span
+            >
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <!-- Mini Phone Thumbnail -->
+            <div
+              class="w-16 h-16 rounded-xl bg-teal-950/5 border border-slate-200 flex items-center justify-center shrink-0 p-1.5"
+            >
+              <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none">
+                <rect
+                  x="18"
+                  y="10"
+                  width="38"
+                  height="80"
+                  rx="6"
+                  fill="#214E4E"
+                />
+                <rect
+                  x="21"
+                  y="14"
+                  width="28"
+                  height="24"
+                  rx="4"
+                  fill="#143536"
+                />
+                <circle cx="28" cy="21" r="4" fill="#0B1415" />
+                <circle cx="28" cy="31" r="4" fill="#0B1415" />
+                <rect
+                  x="46"
+                  y="10"
+                  width="38"
+                  height="80"
+                  rx="6"
+                  fill="#0F172A"
+                />
+                <rect
+                  x="48"
+                  y="12"
+                  width="34"
+                  height="76"
+                  rx="5"
+                  fill="#79ABA7"
+                />
+                <circle cx="65" cy="50" r="14" fill="#2B6765" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-amazon-orange"
+                  >CDcare Phones</span
+                >
+                <span class="text-[11px] text-slate-400"
+                  >• Official Seller</span
+                >
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 truncate mt-0.5">
+                Itel A100Cs 2GB + 64GB (Emerald Teal)
+              </h3>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-sm font-extrabold text-slate-900"
+                  >₦124,157.31</span
+                >
+                <span class="text-xs text-slate-500">Qty: 1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipment Timeline Card -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-extrabold text-slate-900">
+              Shipment Progress
+            </h3>
+            <span
+              class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200"
+            >
+              Awaiting Dispatch Slot
+            </span>
+          </div>
+
+          <ol class="relative border-l-2 border-slate-200 ml-3 space-y-6">
+            <!-- Step 1: Active Delay / Hub Hold -->
+            <li class="ml-6">
+              <span
+                class="absolute -left-[11px] flex items-center justify-center w-5 h-5 bg-amber-500 rounded-full ring-4 ring-amber-100"
+              >
+                <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+              </span>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="text-sm font-extrabold text-amber-800">
+                  High Influx Seasonal Delay — Delivery Date Unspecified
+                </h4>
+                <span class="text-[11px] font-semibold text-slate-500"
+                  >Dec 11, 2026 • 18:40</span
+                >
+              </div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Due to high influx of orders this season, your package is queued
+                at the Lagos Regional Sorting Hub and will be delivered at a
+                later date. Exact delivery date is currently
+                <strong>unspecified</strong>.
+              </p>
+            </li>
+
+            <!-- Step 2: Packed -->
+            <li class="ml-6">
+              <span
+                class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-emerald-500 rounded-full ring-4 ring-white"
+              >
+                <svg
+                  class="w-2.5 h-2.5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-800">
+                  Package Inspected & Sealed
+                </h4>
+                <span class="text-[11px] text-slate-400"
+                  >Dec 10, 2026 • 14:15</span
+                >
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Itel A100Cs 2GB + 64GB verified by CDcare Phones quality control
+                team.
+              </p>
+            </li>
+
+            <!-- Step 3: Payment Confirmed -->
+            <li class="ml-6">
+              <span
+                class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-emerald-500 rounded-full ring-4 ring-white"
+              >
+                <svg
+                  class="w-2.5 h-2.5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </span>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-800">
+                  Payment Confirmed (₦124,157.31)
+                </h4>
+                <span class="text-[11px] text-slate-400"
+                  >Dec 09, 2026 • 21:09</span
+                >
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Order #TM-NG-89420176 received and confirmed.
+              </p>
+            </li>
+
+            <!-- Step 4: Future Delivery -->
+            <li class="ml-6">
+              <span
+                class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-slate-200 rounded-full ring-4 ring-white"
+              ></span>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="text-xs sm:text-sm font-semibold text-slate-400">
+                  Out for Final Delivery
+                </h4>
+                <span class="text-[11px] font-semibold text-slate-400"
+                  >Date: Unspecified</span
+                >
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">
+                You will receive an SMS & Gmail notification once the courier is
+                assigned.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: GMAIL INBOX INTERFACE (APOLOGY & PROMISE BEFORE END DEC 2026) -->
+    <!-- ===================================================================== -->
+    <main
+      id="view-gmail"
+      class="view-section hidden font-gmail bg-gmail-bg min-h-[calc(100vh-54px)]"
+    >
+      <div class="max-w-6xl mx-auto flex flex-col">
+        <!-- Gmail Top Search Bar -->
+        <div
+          class="bg-gmail-bg px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3 border-b border-slate-200/80"
+        >
+          <div class="flex items-center gap-2.5">
+            <!-- Gmail Classic Multi-color M SVG Icon -->
+            <div class="flex items-center gap-2">
+              <svg class="w-7 h-7" viewBox="0 0 48 48">
+                <path
+                  fill="#4caf50"
+                  d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"
+                />
+                <path
+                  fill="#1e88e5"
+                  d="M3,16.2l3.614,1.71L13,23.7V40H6c-1.657,0-3-1.343-3-3V16.2z"
+                />
+                <polygon
+                  fill="#e53935"
+                  points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"
+                />
+                <path
+                  fill="#c62828"
+                  d="M3,12.298V16.2l10,7.5V11.2L9.876,8.859C9.132,8.301,8.228,8,7.298,8h0C4.924,8,3,9.924,3,12.298z"
+                />
+                <path
+                  fill="#fbc02d"
+                  d="M45,12.298V16.2l-10,7.5V11.2l3.124-2.341C38.868,8.301,39.772,8,40.702,8h0 C43.076,8,45,9.924,45,12.298z"
+                />
+              </svg>
+              <span class="text-xl font-medium text-slate-700 tracking-tight"
+                >Gmail</span
+              >
+            </div>
+          </div>
+
+          <!-- Search Input Mockup -->
+          <div
+            class="flex-1 max-w-xl hidden sm:flex items-center bg-[#EAF1FB] px-4 py-2 rounded-full text-sm text-slate-600"
+          >
+            <svg
+              class="w-4 h-4 text-slate-500 mr-3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <span class="truncate">in:inbox amazon Itel A100Cs delivery</span>
+          </div>
+
+          <!-- User Profile Avatar -->
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-xs text-slate-500"
+              >customer@gmail.com</span
+            >
+            <div
+              class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm"
+            >
+              U
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Gmail Workspace (Sidebar + Email Thread) -->
+        <div class="flex flex-1 min-h-[600px]">
+          <!-- Left Sidebar (Desktop/Tablet) -->
+          <aside class="hidden md:flex flex-col w-56 p-3 shrink-0">
+            <button
+              onclick="showToast('Compose window is disabled in preview')"
+              class="flex items-center gap-3 bg-gmail-blue hover:shadow-md text-gmail-blueText font-medium text-sm px-5 py-3.5 rounded-2xl w-fit transition mb-4"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
+                />
+              </svg>
+              <span>Compose</span>
+            </button>
+
+            <nav class="space-y-1 text-sm">
+              <button
+                onclick="toggleEmailView('open')"
+                class="w-full flex items-center justify-between px-4 py-2 rounded-full bg-gmail-active text-gmail-blueText font-bold"
+              >
+                <span class="flex items-center gap-3">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                      d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+                    />
+                    <path
+                      d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+                    />
+                  </svg>
+                  Inbox
+                </span>
+                <span class="text-xs font-extrabold">1</span>
+              </button>
+              <div
+                class="flex items-center gap-3 px-4 py-2 rounded-full text-slate-700 hover:bg-slate-200/60 cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                  />
+                </svg>
+                <span>Starred</span>
+              </div>
+              <div
+                class="flex items-center gap-3 px-4 py-2 rounded-full text-slate-700 hover:bg-slate-200/60 cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                  />
+                </svg>
+                <span>Sent</span>
+              </div>
+              <div
+                class="flex items-center gap-3 px-4 py-2 rounded-full text-slate-700 hover:bg-slate-200/60 cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                <span>Drafts</span>
+              </div>
+            </nav>
+          </aside>
+
+          <!-- Email Reading & Inbox Container -->
+          <div
+            class="flex-1 bg-white md:my-3 md:mr-4 md:rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col"
+          >
+            <!-- Inbox Preview Row (Clickable to collapse/expand message) -->
+            <div
+              onclick="toggleEmailView('toggle')"
+              class="cursor-pointer bg-[#F2F6FC] hover:bg-slate-100 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-3 transition"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-amazon-orange shrink-0"
+                  title="Unread Priority Mail"
+                ></span>
+                <span
+                  class="font-bold text-xs sm:text-sm text-slate-900 shrink-0"
+                  >amazon Customer Care</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-700 text-[10px] font-semibold shrink-0"
+                  >Inbox</span
+                >
+                <p class="text-xs sm:text-sm text-slate-700 truncate">
+                  <strong class="text-slate-900"
+                    >Apology for Delayed Delivery of Your Itel A100Cs</strong
+                  >
+                  — We sincerely apologize for the seasonal delay...
+                </p>
+              </div>
+              <span class="text-xs font-bold text-slate-700 shrink-0"
+                >Dec 11, 2026</span
+              >
+            </div>
+
+            <!-- Open Email Message Body -->
+            <div id="email-thread-body" class="p-4 sm:p-8 flex-1 space-y-6">
+              <!-- Subject Line & Labels -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4"
+              >
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1
+                    class="text-lg sm:text-2xl font-normal text-slate-900 leading-snug"
+                  >
+                    Sincere Apology: Delayed Delivery of Your Itel A100Cs Order
+                    (#TM-NG-89420176)
+                  </h1>
+                  <span
+                    class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium"
+                    >Inbox</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded bg-orange-100 text-amazon-orange text-xs font-semibold"
+                    >Orders</span
+                  >
+                </div>
+              </div>
+
+              <!-- Sender Metadata Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-amazon-orange text-white font-extrabold text-base flex items-center justify-center shadow-sm shrink-0"
+                  >
+                    T
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold text-sm text-slate-900"
+                        >amazon Customer Care</span
+                      >
+                      <span class="text-xs text-slate-500"
+                        >&lt;orders@amazon-support.com&gt;</span
+                      >
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      to me • Verified Official E-Commerce Support
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right text-xs text-slate-500 shrink-0">
+                  <p>Fri, Dec 11, 2026, 8:45 PM</p>
+                </div>
+              </div>
+
+              <!-- Email Content Card -->
+              <div
+                class="max-w-2xl mx-auto rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
+              >
+                <!-- Branded Email Banner -->
+                <div
+                  class="bg-gradient-to-r from-amazon-orange to-orange-500 px-6 py-5 text-white flex items-center justify-between"
+                >
+                  <div>
+                    <span
+                      class="text-xs font-extrabold uppercase tracking-widest bg-black/20 px-2.5 py-1 rounded"
+                      >amazon CUSTOMER SUPPORT</span
+                    >
+                    <h2 class="text-lg sm:text-xl font-bold mt-2">
+                      Delivery Schedule Update
+                    </h2>
+                  </div>
+                  <div
+                    class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Email Body Copy -->
+                <div
+                  class="p-6 sm:p-7 bg-white text-slate-700 text-sm leading-relaxed space-y-4"
+                >
+                  <p class="font-semibold text-slate-900">
+                    Dear Valued Customer,
+                  </p>
+
+                  <p>
+                    We are writing to sincerely apologize for the delay in the
+                    delivery of your recent order for the
+                    <strong class="text-slate-900"
+                      >Itel A100Cs 2GB + 64GB (Emerald Teal)</strong
+                    >
+                    purchased from
+                    <strong class="text-slate-900">CDcare Phones</strong> on
+                    amazon (Order ID:
+                    <span class="font-mono font-semibold text-slate-900"
+                      >#TM-NG-89420176</span
+                    >).
+                  </p>
+
+                  <p>
+                    Due to an unprecedented high influx of orders this holiday
+                    season across our regional logistics and dispatch hubs, your
+                    shipment has experienced an unavoidable processing delay.
+                    While the exact delivery date currently remains
+                    <strong class="text-slate-900">unspecified</strong> on your
+                    live tracking page as our carriers allocate dispatch slots,
+                    please rest assured that your device is safely packaged and
+                    prioritized.
+                  </p>
+
+                  <!-- Highlighted Delivery Guarantee Callout -->
+                  <div
+                    class="p-4 rounded-xl bg-orange-50 border-l-4 border-amazon-orange text-slate-900"
+                  >
+                    <p
+                      class="text-xs font-extrabold uppercase tracking-wider text-amazon-orange mb-1"
+                    >
+                      Our Delivery Commitment to You
+                    </p>
+                    <p class="text-sm font-bold">
+                      We promise and guarantee that your Itel A100Cs smartphone
+                      will be delivered to you before the end of December 2026.
+                    </p>
+                  </div>
+
+                  <!-- Order Details Mini-Box inside Email -->
+                  <div
+                    class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs"
+                  >
+                    <div class="flex justify-between">
+                      <span class="text-slate-500">Product Ordered:</span>
+                      <span class="font-bold text-slate-900"
+                        >Itel A100Cs 2GB + 64GB</span
+                      >
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-500">Amount Paid:</span>
+                      <span class="font-bold text-slate-900">₦124,157.31</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-500"
+                        >Current Tracking Status:</span
+                      >
+                      <span class="font-bold text-amber-700"
+                        >Delayed (High Seasonal Order Volume)</span
+                      >
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-500"
+                        >Guaranteed Delivery Window:</span
+                      >
+                      <span class="font-bold text-emerald-700"
+                        >Before End of December 2026</span
+                      >
+                    </div>
+                  </div>
+
+                  <p>
+                    Thank you deeply for your patience, understanding, and
+                    continued trust in shopping with us. You can monitor your
+                    shipment status anytime using the button below.
+                  </p>
+
+                  <div class="pt-2">
+                    <button
+                      onclick="switchView('tracking')"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amazon-orange hover:bg-amazon-dark text-white font-bold text-xs sm:text-sm shadow-sm transition"
+                    >
+                      <span>View Live Order Tracking</span>
+                      <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div
+                    class="pt-4 border-t border-slate-100 text-xs text-slate-500"
+                  >
+                    <p>Warm regards,</p>
+                    <p class="font-bold text-slate-800 mt-0.5">
+                      amazon Customer Experience & Logistics Team
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gmail Reply / Forward Action Buttons -->
+              <div class="max-w-2xl mx-auto flex items-center gap-3 pt-2">
+                <button
+                  onclick="
+                    showToast('Reply box opened — Thank you for your patience!')
+                  "
+                  class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
+                    />
+                  </svg>
+                  <span>Reply</span>
+                </button>
+                <button
+                  onclick="showToast('Forwarded email copy to clipboard')"
+                  class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21 10H11a8 8 0 00-8 8v2m18-10l-6 6m6-6l-6-6"
+                    />
+                  </svg>
+                  <span>Forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VANILLA JAVASCRIPT FOR VIEW SWITCHING & INTERACTIVE ELEMENTS          -->
+    <!-- ===================================================================== -->
+    <script>
+      /**
+       * Switches between the 3 views: 'product', 'tracking', and 'gmail'
+       */
+      function switchView(viewName) {
+        const views = ["product", "tracking", "gmail"];
+        views.forEach((v) => {
+          const section = document.getElementById(`view-${v}`);
+          const tab = document.getElementById(`tab-${v}`);
+          if (v === viewName) {
+            section.classList.remove("hidden");
+            tab.classList.add("bg-amazon-orange", "text-white", "shadow-sm");
+            tab.classList.remove("text-slate-300", "hover:text-white");
+          } else {
+            section.classList.add("hidden");
+            tab.classList.remove("bg-amazon-orange", "text-white", "shadow-sm");
+            tab.classList.add("text-slate-300", "hover:text-white");
+          }
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /**
+       * Highlights selected installment plan card on the Product Details page
+       */
+      function selectPlan(selectedEl) {
+        const cards = document.querySelectorAll(".plan-card");
+        cards.forEach((card) => {
+          card.classList.remove(
+            "border-2",
+            "border-amazon-orange",
+            "bg-orange-50/40",
+          );
+          card.classList.add("border", "border-slate-200");
+          const radio = card.querySelector("span.rounded-full");
+          if (radio) {
+            radio.className =
+              "w-3.5 h-3.5 rounded-full border border-slate-300";
+          }
+        });
+
+        selectedEl.classList.remove("border", "border-slate-200");
+        selectedEl.classList.add(
+          "border-2",
+          "border-amazon-orange",
+          "bg-orange-50/40",
+        );
+        const activeRadio = selectedEl.querySelector("span.rounded-full");
+        if (activeRadio) {
+          activeRadio.className =
+            "w-3.5 h-3.5 rounded-full border-4 border-amazon-orange bg-white";
+        }
+        showToast("Installment plan selected");
+      }
+
+      /**
+       * Toggles wishlist heart state
+       */
+      function toggleWishlist() {
+        const btn = document.getElementById("wishlist-btn");
+        const isSaved = btn.classList.contains("bg-amazon-orange");
+        if (isSaved) {
+          btn.classList.remove("bg-amazon-orange", "text-white");
+          btn.classList.add(
+            "border",
+            "border-slate-200",
+            "text-amazon-orange",
+            "bg-white",
+          );
+          showToast("Removed from Wishlist");
+        } else {
+          btn.classList.add("bg-amazon-orange", "text-white");
+          btn.classList.remove(
+            "border",
+            "border-slate-200",
+            "text-amazon-orange",
+            "bg-white",
+          );
+          showToast("Saved to Wishlist");
+        }
+      }
+
+      /**
+       * Expands or collapses the email body inside the Gmail view
+       */
+      function toggleEmailView(mode) {
+        const body = document.getElementById("email-thread-body");
+        if (mode === "open") {
+          body.classList.remove("hidden");
+        } else {
+          body.classList.toggle("hidden");
+        }
+      }
+
+      /**
+       * Displays a clean floating toast message (replaces native alert())
+       */
+      let toastTimeout;
+      function showToast(msg) {
+        const banner = document.getElementById("toast-banner");
+        const text = document.getElementById("toast-message");
+        text.textContent = msg;
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add("hidden");
+          banner.classList.remove("flex");
+        }, 2600);
+      }
+    </script>
+  </body>
+</html>
